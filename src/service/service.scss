@@ -1,0 +1,143 @@
+.service-section {
+  font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+  display: flex;
+  width: 100%;
+  height: 90vh;
+  position: relative;
+}
+
+.service-left {
+  width: 60%;
+  background-color: rgba(0, 100, 0, 0.232);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.service-left h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.7rem;
+  color: darkgreen;
+}
+
+.service-left span {
+  font-size: 0.8rem;
+  color: darkgreen;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+
+.service-left p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.67);
+  margin-bottom: 1.5rem;
+}
+
+.service-btn {
+  width: 200px;
+  padding: 0.8rem 1.5rem;
+  background: white;
+  text-transform: uppercase;
+  color: #004d40;
+  border: none;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin: 0 auto; 
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+  display: block; 
+}
+
+.service-btn:hover {
+  background: #00796b;
+  color: white;
+}
+
+.service-right {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-top {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eaeaea;
+}
+
+.service-top img {
+  width: 100%;
+  height: auto;
+}
+
+.service-bottom {
+  flex: 1;
+  background: darkgreen;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  
+}
+
+.service-bottom h3 {
+  font-size: 1.8rem;
+  color: white;
+   margin-bottom: 0.1rem ;
+}
+
+.detail{
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: white;
+}
+.tooltip{
+    color: white;
+    font-size: 1rem;
+}
+
+.pointer {
+  position: absolute;
+  left: -15px; 
+  top: 40%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-right: 15px solid darkgreen; // Same color as service-bottom background
+  z-index: 2;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .service-section {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .service-left, .service-right {
+    width: 100%;
+  }
+  
+  .pointer {
+    left: 50%;
+    top: -20px;
+    transform: translateX(-50%);
+    border-top: none;
+    border-right: 17px solid transparent;
+    border-left: 17px solid transparent;
+    border-bottom: 17px solid darkgreen;
+  }
+}

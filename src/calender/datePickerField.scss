@@ -1,0 +1,63 @@
+.date-field {
+  width: 100%;
+
+  .MuiOutlinedInput-root {
+    background-color: white;
+    height: 48px;
+    border-radius: 8px;
+    .MuiOutlinedInput-input {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #333;
+      height: auto;
+      background-color: white;
+    }
+    fieldset {
+      border-color: #ddd;
+      transition: border-color 0.3s ease;
+    }
+
+    &:hover fieldset {
+      border-color: #aaa;
+    }
+
+    &.Mui-focused fieldset {
+      border-color: darkgreen;
+      border-width: 2px;
+    }
+  }
+
+  .MuiFormLabel-root {
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .MuiInputLabel-shrink {
+    color: darkgreen;
+    font-weight: 500;
+  }
+
+  .MuiInputAdornment-root {
+    cursor: pointer;
+  }
+}
+.react-datepicker-popper {
+  z-index: 9999 !important; 
+}
+.react-datepicker {
+  font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+  font-size: 0.9rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.react-datepicker__header {
+  background-color: #f0f8f0;
+  border-bottom: 1px solid #ddd;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: darkgreen;
+  color: white;
+}

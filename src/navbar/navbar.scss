@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Agbalumo&display=swap');
+
+
+@import '../styles/theme';
+
+.navbar {
+  padding: $spacing-lg $spacing-lg;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: $z-index-medium;
+  font-family: $font-family-primary;
+
+  background-color: transparent;
+  color: white;
+  transition: transform 0.4s ease, background-color 0.3s ease, height 0.5s ease;
+
+  &.scrolled {
+    background-color: white;
+    color: black;
+
+    .navbar-logo {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    &.hidden {
+      transform: translateY(-120%);
+    }
+
+    &.visible {
+      transform: translateY(0);
+    }
+
+    .navbar-link {
+      &::after {
+        display: none;
+
+      }
+
+      &:hover {
+        color: darkgreen;
+      }
+    }
+
+    .navbar-top-right {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-20px);
+    }
+  }
+
+  .navbar-top-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    padding-top: 30px;
+    padding-right: 80px;
+    white-space: nowrap;
+
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+
+    &.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+    height: 90px;
+  }
+
+  &-logo {
+    display: flex;
+    align-items: flex-end;
+    gap: $spacing-sm;
+    text-decoration: none;
+    font-size: $font-size-xl;
+    font-weight: 900;
+    font-family: 'Agbalumo', sans-serif;
+    color: black;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  }
+
+  &-logo-img {
+    height: 60px;
+    width: auto;
+    transition: $transition-normal;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &-menu {
+    display: flex;
+    gap: $spacing-lg;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+    align-items: flex-end;
+    transform: translateX(-10px);
+    height: 100%;
+
+    @media (max-width: $breakpoint-md) {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      padding: $spacing-lg 0;
+      background-color: white;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    &.mobile-open {
+      @media (max-width: $breakpoint-md) {
+        display: flex;
+      }
+    }
+  }
+
+  &-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    padding: $spacing-sm $spacing-xs;
+    font-size: $font-size-sm;
+    font-weight: 900;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    color: inherit;
+    transition: $transition-normal;
+
+    &:hover {
+      
+      &::after {
+        
+        width: 90%;
+
+      }
+    }
+&.active{
+  color:darkgreen;
+}
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 20;
+      width: 0;
+      height: 2px;
+      background-color: white;
+      transition: $transition-normal;
+    }
+
+    svg {
+      font-size: 1.2em;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: $font-size-lg;
+    color: inherit;
+    cursor: pointer;
+
+    @media (max-width: $breakpoint-md) {
+      display: block;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+.navbar-overlay {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 500px; 
+  background-color: white;
+  z-index: $z-index-high;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: top 0.5s ease, opacity 0.5s ease;
+&.visible {
+    opacity: 1;
+  }
+
+
+  .overlay-fulbari-row {
+    position: absolute;
+    top: 80px; // distance from top
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    z-index: $z-index-high;
+    gap: 120px;
+
+    .overlay-fulbari-links,
+    .fulbari-utilities {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-left: 40px;
+      margin-bottom: 0; // no bottom margin
+
+      a {
+        font-size: 20px;
+        font-weight: 900;
+        text-transform: uppercase;
+        color: black;
+        text-decoration: none;
+        font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+
+        &:hover {
+          color: darkgreen;
+        }
+      }
+    }
+  }
+
+  .overlay-clock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+    margin: 0 35px 15px 35px;
+    font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+.overlay-clock-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+       color: darkgreen;
+    cursor: pointer;
+  }
+}
+
+    .overlay-search-container {
+      display: flex;
+      align-items: center;
+      margin-left: 25px;
+      gap: 20px;
+      position: relative;
+
+      .overlay-search-icon {
+        cursor: pointer;
+        color: black;
+
+        &:hover {
+          color: darkgreen;
+        }
+      }
+
+      .overlay-search-bar {
+  width: 0;
+  opacity: 0;
+  padding: 5px 10px;
+  font-size: 16px;
+  border: 1px solid #ccc; // default border color
+  border-radius: 4px;
+  transition: width 0.3s ease, opacity 0.3s ease;
+  outline: none; // remove default focus outline
+
+  &.active {
+    width: 150px;
+    opacity: 1;
+  }
+
+  &:focus {
+    border: 2px solid darkgreen; // keep same border color when typing
+  }
+}
+
+      .overlay-text {
+        font-size: 15px;
+        font-weight: 700;
+        color: black;
+        font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        text-decoration: none;
+        z-index: 1;
+
+        &:hover {
+          color: darkgreen;
+        }
+      }
+
+      .overlay-divider {
+        color: black;
+        font-weight: 500;
+        margin: 0;
+      }
+    }
+  }
+
+  .overlay-bar {
+    width: 1370px;
+    height: 2px;
+    background-color: black;
+    margin: 0 auto; // center horizontally
+  }
+
+  .overlay-close {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 20px;
+    font-weight: 900;
+    font-family: 'HvDTrial Brandon Grotesque', sans-serif;
+    cursor: pointer;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  
+
+    &:hover {
+      color: darkgreen;
+    }
+    
+  }
+  .overlay-bottom-image {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 400px; // adjust size as needed
+  height: 400px;
+  z-index: 0; 
+  pointer-events: none; 
+  opacity: 0.9;
+  
+}
+
+}

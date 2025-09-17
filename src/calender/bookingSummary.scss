@@ -1,0 +1,114 @@
+.booking-summary-overlay {
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.06); 
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; 
+  z-index: 1000;
+}
+
+.booking-summary-bottom-sheet {
+  width: 100%;
+  max-width: 400px;
+  background-color: #f0f8f0;
+  padding: 1rem;
+  animation: slideUp 0.3s ease forwards;
+  
+  .booking-summary-body {
+    background-color: #e0f0e0; 
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.3rem;
+
+    p {
+      margin: 0.5rem 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #333;
+    }
+  }
+.booking-summary-prices-buttons {
+  background-color: darkgreen;
+  padding: 1rem;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+   
+
+    p {
+      color: white;
+      margin: 0;
+    }
+
+    &.grand-total {
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      padding-top: 0.3rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 0.3rem;
+    }
+  }
+
+  .summary-buttons {
+    display: flex;
+    justify-content: space-between;
+    
+
+    button {
+      flex: 1;
+      margin: 0 0.25rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.back-btn {
+         border-radius: 18px;
+        background-color: transparent;
+       border: 1px solid white;
+        color: white;
+
+        &:hover {
+          background-color: white;
+          color: darkgreen;
+        }
+      }
+
+      &.continue-btn {
+        border-radius: 18px;
+        background-color: white;
+        color: darkgreen;
+
+        &:hover {
+          background-color:black;
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
